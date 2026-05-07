@@ -16,7 +16,7 @@ class QuizController extends Controller
             return redirect()->route('dashboard')->with('error', 'Belum ada pertanyaan kuis. Silakan hubungi administrator.');
         }
         // Shuffle pertanyaan
-        $questions = $questions->shuffle();
+        $questions = $questions->shuffle()->values();
         return view('quiz.index', compact('questions'));
     }
 
